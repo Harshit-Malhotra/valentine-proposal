@@ -1,0 +1,200 @@
+:root {
+  --primary-color: #ff4d6d;
+  --secondary-color: #ff8fa3;
+  --background-color: #fff0f3;
+  --text-color: #590d22;
+  --card-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --shadow: 0 8px 32px 0 rgba(255, 77, 109, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--background-color);
+  background-image: radial-gradient(circle at 10% 20%, rgb(255, 200, 221) 0%, rgb(255, 255, 255) 90%);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Floating Hearts Background */
+.bg-heart {
+  position: absolute;
+  top: -10vh;
+  font-size: 2rem;
+  color: rgba(255, 77, 109, 0.2);
+  animation: float 10s linear infinite;
+  z-index: -1;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(110vh) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  width: 90%;
+  max-width: 500px;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.hero-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 1.5rem;
+  border: 5px solid white;
+  box-shadow: 0 5px 15px rgba(255, 77, 109, 0.2);
+  animation: pulse-soft 3s infinite ease-in-out;
+}
+
+@keyframes pulse-soft {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+h1 {
+  color: var(--text-color);
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  line-height: 1.3;
+  text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8);
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  position: relative;
+  /* For the 'No' button absolute positioning context */
+  min-height: 60px;
+  /* Reserve space */
+}
+
+.btn {
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-yes {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-yes:hover {
+  background-color: #d90429;
+  transform: scale(1.1);
+  box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+}
+
+.btn-no {
+  background-color: #e9ecef;
+  color: #495057;
+  position: static;
+  /* Start as part of flow */
+  /* Transition handled in JS */
+}
+
+.btn-no:hover {
+  background-color: #dee2e6;
+}
+
+/* Success Message State */
+.success-content {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.success-content h2 {
+  font-family: 'Pacifico', cursive;
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.success-content p {
+  font-size: 1.2rem;
+  color: var(--text-color);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .btn {
+    padding: 10px 24px;
+    font-size: 1rem;
+  }
+
+  .hero-img {
+    width: 140px;
+    height: 140px;
+  }
+}
